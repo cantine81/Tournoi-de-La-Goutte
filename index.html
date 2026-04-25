@@ -1,0 +1,632 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Castres Hockey Club">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0a1628">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<title>Tournoi de La Goutte 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ice:#0a1628;--ice2:#0d1e36;--ice3:#112244;--accent:#00e5a0;--accent2:#00b87a;--gold:#ffc840;--silver:#c0c8d8;--bronze:#cd7f32;--green:#00e676;--red:#ff4444;--text:#e8f0ff;--muted:#7a90b8;--surf:#1a3a5c}
+html,body{background:var(--ice);color:var(--text);font-family:'Barlow',sans-serif;min-height:100vh}
+.app{max-width:720px;margin:0 auto;padding-bottom:40px}
+.header{background:linear-gradient(135deg,var(--ice3),var(--ice2));border-bottom:2px solid var(--accent);position:sticky;top:0;z-index:50}
+.htop{display:flex;align-items:flex-start;padding:10px 10px 8px;gap:8px}
+.hlogo-col{display:flex;flex-direction:column;align-items:center;flex-shrink:0;gap:4px;cursor:pointer;position:relative}
+.hlogo-col img{height:82px;width:82px;object-fit:contain;display:block}
+.hcenter{flex:1;text-align:center;display:flex;flex-direction:column;justify-content:space-between;height:105px}
+.htitle{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:900;color:var(--accent);text-transform:uppercase;letter-spacing:1px;line-height:1}
+.hdates{font-family:'Barlow Condensed',sans-serif;font-size:17px;color:var(--gold);font-weight:700;line-height:1}
+.hloc{font-family:'Barlow Condensed',sans-serif;font-size:13px;color:var(--accent2);text-decoration:none;display:block;line-height:1}
+.hright{display:flex;flex-direction:column;justify-content:space-between;width:82px;flex-shrink:0;height:105px}
+.live-row{display:flex;align-items:center;gap:4px;font-size:11px;font-family:'Barlow Condensed',sans-serif;font-weight:700}
+.ldot{width:7px;height:7px;background:var(--green);border-radius:50%;animation:blink 1.2s infinite;flex-shrink:0}
+.ldot.off{background:var(--red);animation:none}
+.ver{font-size:9px;color:rgba(122,144,184,.5);font-family:'Barlow Condensed',sans-serif}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.hbtn{background:none;border:1px solid rgba(122,144,184,.4);color:var(--muted);padding:7px 6px;border-radius:6px;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;width:100%;cursor:pointer;text-align:center}
+.hbtn.equipe-on{border-color:var(--gold)!important;color:var(--gold)!important}
+.hbtn.gold{border-color:rgba(255,200,64,.5);color:var(--gold);font-size:10px;padding:5px 4px}
+.adot{position:absolute;width:10px;height:10px;background:#4caf50;border-radius:50%;border:2px solid var(--ice2);top:18px;right:-1px;display:none;animation:adp 2s infinite;z-index:5}
+.adot.show{display:block}
+@keyframes adp{0%,100%{box-shadow:0 0 0 0 rgba(76,175,80,.4)}50%{box-shadow:0 0 0 4px rgba(76,175,80,0)}}
+.ioshint{display:none;text-align:center;padding:3px 12px;font-size:10px;color:var(--muted)}
+.cpopup{display:none;background:var(--ice3);border:1px solid var(--accent);border-radius:8px;padding:10px 14px;margin:0 12px 6px;text-align:center}
+.cpopup .clbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-family:'Barlow Condensed',sans-serif}
+.cpopup .cname{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;color:var(--text);margin:2px 0}
+.cpopup a{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:900;color:var(--accent);text-decoration:none}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;border-bottom:2px solid var(--accent)}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1;min-width:56px;padding:9px 4px 7px;background:var(--ice3);border:none;border-radius:6px 6px 0 0;color:var(--muted);font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:800;text-transform:uppercase;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;border-bottom:2px solid transparent}
+.tab.active{background:var(--ice2);color:var(--accent);border-bottom-color:var(--ice2);margin-bottom:-2px;position:relative;z-index:1}
+.tcnt{font-size:10px;font-weight:600;background:rgba(0,0,0,.3);border-radius:8px;padding:1px 5px;color:var(--muted)}
+.tab.active .tcnt{color:var(--accent2)}
+.content{padding:10px}
+.match{display:grid;grid-template-columns:40px 50px 1fr 28px 28px 1fr;align-items:center;gap:4px;padding:7px 8px;background:var(--ice2);border-radius:8px;margin-bottom:4px;border:1px solid rgba(255,255,255,.04)}
+.match.done{opacity:.8}
+.myteam-match{border-color:rgba(255,200,64,.5)!important;background:rgba(255,200,64,.07)!important}
+.mnum{font-family:'Barlow Condensed',sans-serif;font-size:11px;color:var(--muted);text-align:center}
+.mtime{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;color:var(--accent);text-align:center}
+.team{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:800;text-transform:uppercase}
+.team.l{text-align:right}.team.r{text-align:left}.team.w{color:var(--accent)}.myteam-name{color:var(--gold)!important}
+.sbox{text-align:center;font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:900;background:var(--ice);border-radius:5px;padding:2px 0;color:var(--muted)}
+.sbox.ok{color:var(--accent)}
+.sinp{width:28px;background:var(--ice3);border:1px solid var(--accent);border-radius:4px;color:var(--accent);font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:900;text-align:center;padding:2px 0;outline:none}
+.xbtn{background:none;border:none;color:var(--red);font-size:13px;cursor:pointer;padding:0;text-align:center}
+.dl{text-align:center;font-size:10px;color:var(--muted);font-style:italic;margin:-2px 0 4px}
+.surf{display:flex;align-items:center;gap:6px;padding:5px 0;margin:3px 0}
+.sl{flex:1;height:1px;background:var(--surf)}
+.slbl{font-family:'Barlow Condensed',sans-serif;font-size:11px;color:var(--accent2);font-weight:700;letter-spacing:1px;white-space:nowrap;padding:3px 8px;background:rgba(0,229,160,.1);border-radius:10px;border:1px solid rgba(0,229,160,.2)}
+.seclbl{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:1.5px;padding:10px 0 5px;border-bottom:1px solid rgba(255,200,64,.2);margin-bottom:6px}
+.dayh{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:2px;padding:8px 0 5px;border-bottom:1px solid var(--surf);margin-bottom:7px}
+.filter-row{display:flex!important;align-items:center;justify-content:space-between}
+.filter-ico{width:26px;height:26px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:6px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:12px}
+.filter-ico.on{background:rgba(255,200,64,.2);border-color:var(--gold)}
+.flbl{font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:800;padding:2px 5px;border-radius:4px;text-transform:uppercase;white-space:nowrap;background:var(--ice3);color:var(--muted);border:1px solid var(--surf)}
+.pool-title{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:900;color:var(--accent);text-transform:uppercase;letter-spacing:.5px;margin:10px 0 6px;padding-bottom:4px;border-bottom:1px solid rgba(0,229,160,.2)}
+.sr{display:grid;grid-template-columns:26px 1fr repeat(4,36px);align-items:center;gap:3px;padding:7px 8px;border-radius:7px;margin-bottom:3px;background:var(--ice2);font-family:'Barlow Condensed',sans-serif;font-size:14px}
+.sr.h{background:var(--ice3);font-size:10px;color:var(--muted);font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 8px}
+.rk{font-weight:900;color:var(--muted);text-align:center}
+.rk.r1{color:var(--gold)}.rk.r2{color:var(--silver)}.rk.r3{color:var(--bronze)}
+.tn{font-weight:800;text-transform:uppercase;letter-spacing:.5px}
+.sv{text-align:center;color:var(--muted)}.sv.p{color:var(--accent);font-weight:800}
+.iblock{background:var(--ice2);border-radius:10px;padding:12px 14px;border:1px solid rgba(255,255,255,.05);margin-bottom:10px}
+.ititle{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:900;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;color:var(--accent)}
+.irow{display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.irow:last-child{border-bottom:none}
+.ilbl{font-size:13px;color:var(--muted);font-family:'Barlow Condensed',sans-serif}
+.ival{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;color:var(--text)}
+.itext{font-size:12px;color:var(--muted);line-height:1.6;padding:3px 0}
+.mdbg{position:fixed;inset:0;background:rgba(0,0,0,.75);display:flex;align-items:flex-start;justify-content:center;padding-top:60px;z-index:200}
+.md{background:var(--ice3);border:1px solid var(--accent);border-radius:12px;padding:22px;min-width:270px;text-align:center}
+.md h3{font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:900;color:var(--accent);margin-bottom:14px;text-transform:uppercase;letter-spacing:1px}
+.md input{width:100%;background:var(--ice2);border:1px solid var(--muted);border-radius:6px;color:var(--text);padding:10px 12px;font-size:16px;margin-bottom:10px;outline:none}
+.mdbts{display:flex;gap:8px}
+.mb{flex:1;padding:10px;border:none;border-radius:6px;cursor:pointer;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;text-transform:uppercase}
+.mb.p{background:var(--accent);color:#000}.mb.s{background:var(--ice);color:var(--muted);border:1px solid var(--surf)}
+.merr{color:var(--red);font-size:12px;margin-bottom:8px}
+.ts-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:200;align-items:flex-end;justify-content:center}
+.ts-overlay.show{display:flex}
+.ts-body{background:var(--ice3);border-radius:20px 20px 0 0;border-top:2px solid rgba(0,229,160,.3);padding:20px 16px 36px;width:100%;max-width:720px;animation:tsup .3s ease}
+@keyframes tsup{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.ts-title{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:900;color:var(--accent);text-align:center;margin-bottom:12px;text-transform:uppercase;letter-spacing:1px}
+.pool-sep{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.5px;padding:8px 2px 4px;border-bottom:1px solid rgba(0,229,160,.15);margin-bottom:6px}
+.ts-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.ts-opt{background:rgba(255,255,255,.04);border:1px solid var(--surf);border-radius:8px;padding:10px 8px;text-align:center;color:var(--muted);font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;cursor:pointer;text-transform:uppercase}
+.ts-opt.sel{background:rgba(0,229,160,.15);border-color:var(--accent);color:var(--accent)}
+.ts-close{display:block;background:rgba(255,255,255,.04);border:1px solid var(--surf);border-radius:8px;padding:10px;color:var(--muted);font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;text-align:center;cursor:pointer;text-transform:uppercase}
+@media(min-width:600px){
+.hlogo-col img{height:100px!important;width:100px!important}
+.hcenter{height:123px!important}
+.htitle{font-size:32px!important}
+.hdates{font-size:20px!important}
+.hloc{font-size:15px!important}
+.hright{width:100px!important;height:123px!important}
+.hbtn{height:36px!important;font-size:13px!important}
+}
+.infos-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:150;overflow-y:auto}
+.infos-overlay.show{display:block}
+.infos-panel{background:var(--ice);max-width:720px;margin:0 auto;min-height:100vh;padding:12px}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="header">
+    <div class="htop">
+      <div class="hlogo-col" onclick="clickLogo()">
+        <div style="display:flex;align-items:center;gap:5px;height:18px;margin-bottom:5px">
+          <span class="ver">v3.1</span>
+          <div class="live-row"><div class="ldot" id="ldot"></div><span id="ltxt" style="color:var(--green)">En direct</span></div>
+        </div>
+        <img src="29_08_2025 14_01_11.jpg" alt="Logo">
+        <div class="adot" id="adminDot"></div>
+      </div>
+      <div class="hcenter">
+        <div class="htitle">Tournoi de La Goutte</div>
+        <div class="hdates">2 · 3 Mai 2026</div>
+        <a class="hloc" href="https://www.google.com/maps/place/L'Archipel+(Piscine)/@43.6216667,2.2552029,17z/data=!3m1!4b1!4m6!3m5!1s0x12ae0e2cdb167693:0xc067eb7c4110efbc!8m2!3d43.6216667!4d2.2577778!16s%2Fg%2F1tkn4k36?entry=ttu&g_ep=EgoyMDI2MDQyMS4wIKXMDSoASAFQAw%3D%3D" target="_blank">📍 La Patinoire de Castres</a>
+      </div>
+      <div class="hright">
+        <button class="hbtn" id="equipeBtn" onclick="openEquipe()"><span id="equipeLabel">Équipe</span></button>
+        <button class="hbtn" onclick="toggleContact()">✉ Contact</button>
+        <button class="hbtn gold" onclick="openInfos()">Infos &amp; Règles</button>
+      </div>
+    </div>
+    <div class="ioshint" id="ioshint">iPhone : Partager puis Sur l'écran d'accueil</div>
+    <div class="cpopup" id="cpopup">
+      <div class="clbl">Contact tournoi</div>
+      <div class="cname">Julien</div>
+      <a href="tel:0652102575">06 52 10 25 75</a>
+    </div>
+    <div class="tabs" id="tabs"></div>
+  </div>
+  <div id="content"></div>
+</div>
+
+<div class="mdbg" id="modal" style="display:none" onclick="if(event.target===this)closeLogin()">
+  <div class="md">
+    <h3>🔐 Accès Admin</h3>
+    <div class="merr" id="merr" style="display:none">Mot de passe incorrect</div>
+    <input type="password" id="pwinput" placeholder="Mot de passe" onkeydown="if(event.key==='Enter')doLogin()">
+    <div class="mdbts">
+      <button class="mb s" onclick="closeLogin()">Annuler</button>
+      <button class="mb p" onclick="doLogin()">Entrer</button>
+    </div>
+  </div>
+</div>
+
+<div class="ts-overlay" id="teamOverlay" onclick="if(event.target===this)closeTeamOverlay()">
+  <div class="ts-body">
+    <div class="ts-title">👥 Mon équipe</div>
+    <div class="pool-sep">Poule A</div>
+    <div class="ts-grid">
+      <div class="ts-opt" data-team="Castres 2" onclick="selectTeam('Castres 2',this)">Castres 2</div>
+      <div class="ts-opt" data-team="Les Gladiateurs" onclick="selectTeam('Les Gladiateurs',this)">Les Gladiateurs</div>
+      <div class="ts-opt" data-team="Quimper" onclick="selectTeam('Quimper',this)">Quimper</div>
+      <div class="ts-opt" data-team="Troll" onclick="selectTeam('Troll',this)">Troll</div>
+      <div class="ts-opt" data-team="Avignon" onclick="selectTeam('Avignon',this)">Avignon</div>
+      <div class="ts-opt" data-team="Bordeaux" onclick="selectTeam('Bordeaux',this)">Bordeaux</div>
+    </div>
+    <div class="pool-sep">Poule B</div>
+    <div class="ts-grid">
+      <div class="ts-opt" data-team="Castres 1" onclick="selectTeam('Castres 1',this)">Castres 1</div>
+      <div class="ts-opt" data-team="Les Vieilles Crosses" onclick="selectTeam('Les Vieilles Crosses',this)">Les Vieilles Crosses</div>
+      <div class="ts-opt" data-team="Les Burnes Out" onclick="selectTeam('Les Burnes Out',this)">Les Burnes Out</div>
+      <div class="ts-opt" data-team="Les Fous du Palet" onclick="selectTeam('Les Fous du Palet',this)">Les Fous du Palet</div>
+      <div class="ts-opt" data-team="Nomad'Ice" onclick="selectTeam('Nomad'Ice',this)">Nomad'Ice</div>
+      <div class="ts-opt" data-team="Paris" onclick="selectTeam('Paris',this)">Paris</div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <div class="ts-close" style="flex:1" onclick="resetTeam()">✕ Pas d'équipe</div>
+      <div class="ts-close" style="flex:1" onclick="closeTeamOverlay()">Fermer</div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+
+import{initializeApp}from"https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+import{getDatabase,ref,onValue,set}from"https://www.gstatic.com/firebasejs/11.0.0/firebase-database.js";
+
+const FC={apiKey:"AIzaSyCJYhlHlr4Pi2_R8gbMhaRT3YPnNJ6NHxI",authDomain:"tournoi-de-la-goutte.firebaseapp.com",databaseURL:"https://tournoi-de-la-goutte-default-rtdb.europe-west1.firebasedatabase.app",projectId:"tournoi-de-la-goutte",storageBucket:"tournoi-de-la-goutte.firebasestorage.app",messagingSenderId:"415399166785",appId:"1:415399166785:web:b3bfd117579a3129cdd7c0"};
+const PW="CHC2026";
+const PA=["Castres 2","Les Gladiateurs","Quimper","Troll","Avignon","Bordeaux"];
+const PB=["Castres 1","Les Vieilles Crosses","Les Burnes Out","Les Fous du Palet","Nomad'Ice","Paris"];
+const TABS=["sam","dim","cls","final"];
+
+// SAM : 30 matchs poule
+const SAM=[
+  {id:"j01",n:1,h:"08:00",t1:"Castres 2",t2:"Bordeaux",pool:"A"},
+  {id:"j02",n:2,h:"08:20",t1:"Les Gladiateurs",t2:"Avignon",pool:"A"},
+  {id:"j03",n:3,h:"08:40",t1:"Quimper",t2:"Troll",pool:"A"},
+  {surf:"09:00"},
+  {id:"j04",n:4,h:"09:10",t1:"Castres 1",t2:"Les Burnes Out",pool:"B"},
+  {id:"j05",n:5,h:"09:30",t1:"Nomad'Ice",t2:"Les Vieilles Crosses",pool:"B"},
+  {id:"j06",n:6,h:"09:50",t1:"Les Fous du Palet",t2:"Paris",pool:"B"},
+  {surf:"10:10"},
+  {id:"j07",n:7,h:"10:20",t1:"Avignon",t2:"Castres 2",pool:"A"},
+  {id:"j08",n:8,h:"10:40",t1:"Bordeaux",t2:"Troll",pool:"A"},
+  {id:"j09",n:9,h:"11:00",t1:"Les Gladiateurs",t2:"Quimper",pool:"A"},
+  {surf:"11:20"},
+  {id:"j10",n:10,h:"11:30",t1:"Les Vieilles Crosses",t2:"Castres 1",pool:"B"},
+  {id:"j11",n:11,h:"11:50",t1:"Les Burnes Out",t2:"Paris",pool:"B"},
+  {id:"j12",n:12,h:"12:10",t1:"Nomad'Ice",t2:"Les Fous du Palet",pool:"B"},
+  {id:"jfem",n:"F",h:"12:30",fem:true},
+  {surf:"13:10"},
+  {id:"j13",n:13,h:"13:20",t1:"Castres 2",t2:"Troll",pool:"A"},
+  {id:"j14",n:14,h:"13:40",t1:"Avignon",t2:"Quimper",pool:"A"},
+  {id:"j15",n:15,h:"14:00",t1:"Bordeaux",t2:"Les Gladiateurs",pool:"A"},
+  {surf:"14:20"},
+  {id:"j16",n:16,h:"14:30",t1:"Castres 1",t2:"Paris",pool:"B"},
+  {id:"j17",n:17,h:"14:50",t1:"Les Vieilles Crosses",t2:"Les Fous du Palet",pool:"B"},
+  {id:"j18",n:18,h:"15:10",t1:"Les Burnes Out",t2:"Nomad'Ice",pool:"B"},
+  {surf:"15:30"},
+  {id:"j19",n:19,h:"15:40",t1:"Quimper",t2:"Castres 2",pool:"A"},
+  {id:"j20",n:20,h:"16:00",t1:"Troll",t2:"Les Gladiateurs",pool:"A"},
+  {id:"j21",n:21,h:"16:20",t1:"Avignon",t2:"Bordeaux",pool:"A"},
+  {surf:"16:40"},
+  {id:"j22",n:22,h:"16:50",t1:"Les Fous du Palet",t2:"Castres 1",pool:"B"},
+  {id:"j23",n:23,h:"17:10",t1:"Paris",t2:"Nomad'Ice",pool:"B"},
+  {id:"j24",n:24,h:"17:30",t1:"Les Vieilles Crosses",t2:"Les Burnes Out",pool:"B"},
+  {surf:"17:50"},
+  {id:"j25",n:25,h:"18:00",t1:"Castres 2",t2:"Les Gladiateurs",pool:"A"},
+  {id:"j26",n:26,h:"18:20",t1:"Quimper",t2:"Bordeaux",pool:"A"},
+  {id:"j27",n:27,h:"18:40",t1:"Troll",t2:"Avignon",pool:"A"},
+  {surf:"19:00"},
+  {id:"j28",n:28,h:"19:10",t1:"Castres 1",t2:"Nomad'Ice",pool:"B"},
+  {id:"j29",n:29,h:"19:30",t1:"Les Fous du Palet",t2:"Les Burnes Out",pool:"B"},
+  {id:"j30",n:30,h:"19:50",t1:"Paris",t2:"Les Vieilles Crosses",pool:"B"},
+];
+
+// DIM : 14 play-offs
+const DIM=[
+  {id:"m1",n:"M1",h:"08:00",lbl:"Barrage 1 Poule A",r1:{t:"rnk",p:"A",r:3},r2:{t:"rnk",p:"A",r:6},dl:"3e A / 6e A"},
+  {id:"m2",n:"M2",h:"08:20",lbl:"Barrage 2 Poule A",r1:{t:"rnk",p:"A",r:4},r2:{t:"rnk",p:"A",r:5},dl:"4e A / 5e A"},
+  {surf:"08:40"},
+  {id:"m3",n:"M3",h:"08:50",lbl:"Barrage 1 Poule B",r1:{t:"rnk",p:"B",r:3},r2:{t:"rnk",p:"B",r:6},dl:"3e B / 6e B"},
+  {id:"m4",n:"M4",h:"09:10",lbl:"Barrage 2 Poule B",r1:{t:"rnk",p:"B",r:4},r2:{t:"rnk",p:"B",r:5},dl:"4e B / 5e B"},
+  {surf:"09:30"},
+  {id:"m5",n:"M5",h:"09:40",lbl:"1/2 Finale 1 Poule A",r1:{t:"rnk",p:"A",r:1},r2:{t:"win",m:"m2"},dl:"1er A / Gagn. M2"},
+  {id:"m6",n:"M6",h:"10:00",lbl:"1/2 Finale 1 Poule A",r1:{t:"rnk",p:"A",r:2},r2:{t:"win",m:"m1"},dl:"2e A / Gagn. M1"},
+  {surf:"10:20"},
+  {id:"m7",n:"M7",h:"10:30",lbl:"1/2 Finale 1 Poule B",r1:{t:"rnk",p:"B",r:1},r2:{t:"win",m:"m4"},dl:"1er B / Gagn. M4"},
+  {id:"m8",n:"M8",h:"10:50",lbl:"1/2 Finale 2 Poule B",r1:{t:"rnk",p:"B",r:2},r2:{t:"win",m:"m3"},dl:"2e B / Gagn. M3"},
+  {surf:"11:10"},
+  {sec:"Jeu Beerling"},
+  {id:"m9",n:"M9",h:"12:40",lbl:"5e - 6e Poule A",r1:{t:"lose",m:"m1"},r2:{t:"lose",m:"m2"},dl:"Perd. M1 / Perd. M2"},
+  {id:"m10",n:"M10",h:"13:00",lbl:"5e - 6e Poule B",r1:{t:"lose",m:"m3"},r2:{t:"lose",m:"m4"},dl:"Perd. M3 / Perd. M4"},
+  {surf:"13:20"},
+  {id:"m11",n:"M11",h:"13:30",lbl:"3e - 4e Poule A",r1:{t:"lose",m:"m5"},r2:{t:"lose",m:"m6"},dl:"Perd. M5 / Perd. M6"},
+  {id:"m12",n:"M12",h:"13:50",lbl:"3e - 4e Poule B",r1:{t:"lose",m:"m7"},r2:{t:"lose",m:"m8"},dl:"Perd. M7 / Perd. M8"},
+  {surf:"14:10"},
+  {id:"m13",n:"M13",h:"14:20",lbl:"Finale Poule A",r1:{t:"win",m:"m5"},r2:{t:"win",m:"m6"},dl:"Gagn. M5 / Gagn. M6"},
+  {id:"m14",n:"M14",h:"14:40",lbl:"Finale Poule B",r1:{t:"win",m:"m7"},r2:{t:"win",m:"m8"},dl:"Gagn. M7 / Gagn. M8"},
+];
+
+const ALL=[...SAM,...DIM];
+let SC={};
+ALL.forEach(function(m){if(m.id&&!m.fem)SC[m.id]={s1:null,s2:null};});
+let online=false,admin=false,tab="sam",myTeam=localStorage.getItem("tdg_team")||null,filterOn=false;
+let stA=[],stB=[];
+
+const app2=initializeApp(FC);
+const db=getDatabase(app2);
+onValue(ref(db,"scores"),function(snap){
+  online=true;
+  var d=snap.val();
+  if(d)Object.keys(d).forEach(function(k){if(SC[k]!==undefined)SC[k]=d[k];});
+  upLive();calcAll();rTabs();rContent();
+},function(){online=false;upLive();});
+
+function save(id){set(ref(db,"scores/"+id),SC[id]);}
+
+function calcStand(pool,pl){
+  var st={};
+  pool.forEach(function(t){st[t]={pts:0,j:0,g:0,n:0,p:0,bp:0,bc:0};});
+  SAM.forEach(function(m){
+    if(!m.id||m.pool!==pl||m.fem||m.r1)return;
+    var sc=SC[m.id];if(!sc||sc.s1==null||sc.s2==null)return;
+    var s1=+sc.s1,s2=+sc.s2;
+    var a=st[m.t1],b=st[m.t2];
+    a.j++;b.j++;a.bp+=s1;a.bc+=s2;b.bp+=s2;b.bc+=s1;
+    if(s1>s2){a.pts+=3;a.g++;b.p++;}
+    else if(s2>s1){b.pts+=3;b.g++;a.p++;}
+    else{a.pts++;b.pts++;a.n++;b.n++;}
+  });
+  return pool.slice().sort(function(a,b){
+    var sa=st[a],sb=st[b];
+    if(sb.pts!==sa.pts)return sb.pts-sa.pts;
+    if((sb.bp-sb.bc)!==(sa.bp-sa.bc))return(sb.bp-sb.bc)-(sa.bp-sa.bc);
+    if(sb.bp!==sa.bp)return sb.bp-sa.bp;
+    return a.localeCompare(b);
+  }).map(function(t,i){var o={team:t,rank:i+1};Object.assign(o,st[t]);return o;});
+}
+
+function calcAll(){stA=calcStand(PA,"A");stB=calcStand(PB,"B");}
+
+function resolve(dep){
+  if(dep.t==="rnk"){
+    var st=dep.p==="A"?stA:stB;
+    var e=st.find(function(x){return x.rank===dep.r;});
+    if(e)return{name:e.team,ok:true};
+    return{name:(dep.r===1?"1er ":""+dep.r+"e ")+dep.p,ok:false};
+  }
+  var match=ALL.find(function(m){return m.id===dep.m;});
+  if(!match)return{name:"?",ok:false};
+  var n1=match.r1?resolve(match.r1):{name:match.t1||"?",ok:!!match.t1};
+  var n2=match.r2?resolve(match.r2):{name:match.t2||"?",ok:!!match.t2};
+  var sc=SC[dep.m];
+  if(!sc||sc.s1==null||sc.s2==null){
+    var pre=dep.t==="win"?"Gagn. ":"Perd. ";
+    return{name:pre+(match.lbl||match.id),ok:false};
+  }
+  var s1=+sc.s1,s2=+sc.s2;
+  if(dep.t==="win")return s1>s2?{name:n1.name,ok:n1.ok}:s2>s1?{name:n2.name,ok:n2.ok}:{name:"Gagn. "+(match.lbl||match.id),ok:false};
+  return s1>s2?{name:n2.name,ok:n2.ok}:s2>s1?{name:n1.name,ok:n1.ok}:{name:"Perd. "+(match.lbl||match.id),ok:false};
+}
+
+function hasMe(m){
+  if(!myTeam||m.fem)return false;
+  if(!m.r1&&!m.r2)return m.t1===myTeam||m.t2===myTeam;
+  var a=m.r1?resolve(m.r1):{name:m.t1||"",ok:true};
+  var b=m.r2?resolve(m.r2):{name:m.t2||"",ok:true};
+  return a.name===myTeam||b.name===myTeam||!a.ok||!b.ok;
+}
+
+function countDone(list){
+  var tot=0,done=0;
+  list.forEach(function(m){
+    if(!m.id||m.fem)return;
+    tot++;
+    if(SC[m.id]&&SC[m.id].s1!=null)done++;
+  });
+  return done+"/"+tot;
+}
+
+function upLive(){
+  var dot=document.getElementById("ldot"),txt=document.getElementById("ltxt");
+  if(dot)dot.className="ldot"+(online?"":" off");
+  if(txt){txt.textContent=online?"En direct":"Hors ligne";txt.style.color=online?"var(--green)":"var(--red)";}
+}
+
+function rTabs(){
+  var bar=document.getElementById("tabs");if(!bar)return;
+  var labels={sam:"Sam.",dim:"Dim.",cls:"Poules",final:"Final",info:"Infos"};
+  bar.innerHTML=TABS.map(function(t){
+    var cnt=t==="sam"?countDone(SAM):t==="dim"?countDone(DIM):"&nbsp;";
+    return '<button class="tab'+(tab===t?" active":"")+'" data-tab="'+t+'"><span>'+labels[t]+'</span><span class="tcnt">'+cnt+'</span></button>';
+  }).join("");
+}
+
+function setTab(t){tab=t;rTabs();rContent();}
+
+function rContent(){
+  var el=document.getElementById("content");if(!el)return;
+  if(tab==="sam")el.innerHTML=rList(SAM,"SAM. 2 MAI");
+  else if(tab==="dim")el.innerHTML=rList(DIM,"DIM. 3 MAI — PLAY-OFFS");
+  else if(tab==="cls")el.innerHTML=rPoules();
+  else if(tab==="final")el.innerHTML=rFinal();
+  else el.innerHTML=rInfos();
+}
+
+function matchCard(m,t1n,t2n,t1ok,t2ok){
+  var sc=SC[m.id]||{s1:null,s2:null};
+  var dn=sc.s1!==null&&sc.s2!==null;
+  var w1=dn&&+sc.s1>+sc.s2,w2=dn&&+sc.s2>+sc.s1;
+  var mine=hasMe(m);
+  var myc=mine?" myteam-match":"";
+  var t1c="team l"+(w1?" w":"")+(t1n===myTeam?" myteam-name":"");
+  var t2c="team r"+(w2?" w":"")+(t2n===myTeam?" myteam-name":"");
+  var lbl=m.lbl?'<span class="flbl">'+m.lbl+'</span>':"";
+  var h='<div class="match'+(dn?" done":"")+myc+'"'+(admin?' style="grid-template-columns:40px 50px 1fr 28px 28px 1fr 22px"':"")+">";
+  h+='<div class="mnum">#'+m.n+"</div>";
+  h+='<div class="mtime">'+m.h+"</div>";
+  h+='<div class="'+t1c+'">'+t1n+"</div>";
+  if(admin){
+    h+='<input class="sinp" type="number" min="0" max="99" value="'+(sc.s1!==null?sc.s1:"")+'" placeholder="–" onchange="updateScore(\''+m.id+'\',\'s1\',this.value)">';
+    h+='<input class="sinp" type="number" min="0" max="99" value="'+(sc.s2!==null?sc.s2:"")+'" placeholder="–" onchange="updateScore(\''+m.id+'\',\'s2\',this.value)">';
+  } else {
+    h+='<div class="sbox'+(dn?" ok":"")+'">'+( sc.s1!==null?sc.s1:"–")+"</div>";
+    h+='<div class="sbox'+(dn?" ok":"")+'">'+( sc.s2!==null?sc.s2:"–")+"</div>";
+  }
+  h+='<div class="'+t2c+'">'+t2n+"</div>";
+  if(admin)h+='<button class="xbtn" onclick="clearScore(\''+m.id+'\')">'+(dn?"✕":"○")+"</button>";
+  h+=lbl+"</div>";
+  if(!admin&&m.r1&&(!t1ok||!t2ok)){
+    h+='<div class="dl">'+(m.dl||"")+"</div>";
+  }
+  return h;
+}
+
+function rList(list,dayLbl){
+  var ficon=myTeam?'<div class="filter-ico'+(filterOn?" on":"")+'" onclick="toggleFilter()">⚡</div>':"";
+  var h='<div class="content"><div class="dayh filter-row"><span>'+dayLbl+"</span>"+ficon+"</div>";
+  list.forEach(function(m){
+    if(m.surf!==undefined){
+      h+='<div class="surf"><div class="sl"></div><div class="slbl">❄ Surfaçage — '+m.surf+"</div><div class=\"sl\"></div></div>";
+      return;
+    }
+    if(m.sec!==undefined){
+      h+='<div class="seclbl">'+m.sec+"</div>";
+      return;
+    }
+    if(!m.id)return;
+    if(m.fem){
+      h+='<div class="match" style="border-color:rgba(233,30,140,.35)"><div class="mnum">#F</div><div class="mtime" style="color:#ff4444">'+m.h+'</div><div class="team l" style="color:#ff4444;text-align:center;grid-column:3/7">Match Jeunes du CHC — U11 - U13</div></div>';
+      return;
+    }
+    var t1n,t2n,t1ok=true,t2ok=true;
+    if(m.r1&&m.r2){var ra=resolve(m.r1),rb=resolve(m.r2);t1n=ra.name;t2n=rb.name;t1ok=ra.ok;t2ok=rb.ok;}
+    else{t1n=m.t1||"?";t2n=m.t2||"?";}
+    if(filterOn&&!hasMe(m))return;
+    h+=matchCard(m,t1n,t2n,t1ok,t2ok);
+  });
+  return h+"</div>";
+}
+
+function rPoules(){
+  calcAll();
+  var medals=["r1","r2","r3"];
+  var h='<div class="content">';
+  [{lbl:"Poule A",st:stA},{lbl:"Poule B",st:stB}].forEach(function(x){
+    h+='<div class="pool-title">'+x.lbl+"</div>";
+    h+='<div class="sr h"><div>#</div><div>Equipe</div><div class="sv">MJ</div><div class="sv">V</div><div class="sv p">Pts</div><div class="sv">Diff</div></div>';
+    x.st.forEach(function(s,i){
+      h+='<div class="sr"><div class="rk '+(medals[i]||"")+'">'+s.rank+'</div><div class="tn">'+s.team+'</div><div class="sv">'+s.j+'</div><div class="sv">'+s.g+'</div><div class="sv p">'+s.pts+'</div><div class="sv">'+(s.bp-s.bc>=0?"+":"")+(s.bp-s.bc)+"</div></div>";
+    });
+    h+='<div style="height:10px"></div>';
+  });
+  return h+"</div>";
+}
+
+function getWL(id){
+  var sc=SC[id];if(!sc||sc.s1==null||sc.s2==null)return null;
+  var s1=+sc.s1,s2=+sc.s2;if(s1===s2)return null;
+  var match=ALL.find(function(m){return m.id===id;});if(!match)return null;
+  var a=match.r1?resolve(match.r1):{name:match.t1||"?",ok:true};
+  var b=match.r2?resolve(match.r2):{name:match.t2||"?",ok:true};
+  return{win:s1>s2?a.name:b.name,lose:s1>s2?b.name:a.name};
+}
+
+function rFinal(){
+  var pos=[];
+  var pairs=[["m14",1,"Vainqueur Poule B"],["m13",1,"Vainqueur Poule A"],["m12",3,"3e place Poule B"],["m11",3,"3e place Poule A"],["m10",5,"5e place Poule B"],["m9",5,"5e place Poule A"]];
+  pairs.forEach(function(p){
+    var wl=getWL(p[0]);
+    if(wl){
+      pos.push({rank:p[1],team:wl.win,note:p[1]===1?"🥇 "+p[2]:p[1]===3?"🥉 "+p[2]:p[2]});
+      pos.push({rank:p[1]+1,team:wl.lose,note:(p[1]+1)+"e place"});
+    }
+  });
+  var medals=["r1","r2","r3"];
+  var h='<div class="content"><div class="pool-title">Classement Final</div>';
+  if(pos.length===0){
+    h+='<div style="text-align:center;color:var(--muted);padding:30px 0;font-family:\'Barlow Condensed\',sans-serif;font-size:14px">Les résultats s\'afficheront au fur et à mesure</div>';
+  } else {
+    h+='<div class="sr h"><div>#</div><div>Equipe</div><div style="grid-column:3/7;text-align:left;padding-left:4px">Position</div></div>';
+    pos.forEach(function(p){
+      h+='<div class="sr"><div class="rk '+(medals[p.rank-1]||"")+'">'+p.rank+'</div><div class="tn">'+p.team+'</div><div style="grid-column:3/7;color:var(--muted);font-size:12px;font-family:\'Barlow Condensed\',sans-serif">'+p.note+"</div></div>";
+    });
+  }
+  return h+"</div>";
+}
+
+function rInfos(){
+  return '<div class="content">'
+    +'<div class="iblock"><div class="ititle">Tournoi de La Goutte</div>'
+    +'<div class="irow"><span class="ilbl">Dates</span><span class="ival">2-3 Mai 2026</span></div>'
+    +'<div class="irow"><span class="ilbl">Lieu</span><span class="ival">Patinoire de Castres</span></div>'
+    +'<div class="irow"><span class="ilbl">Équipes</span><span class="ival">12 — 2 poules de 6</span></div></div>'
+    +'<div class="iblock"><div class="ititle">Format</div>'
+    +'<div class="irow"><span class="ilbl">Sam. matin</span><span class="ival">30 matchs de poule</span></div>'
+    +'<div class="irow"><span class="ilbl">Dim. matin</span><span class="ival">14 matchs play-offs</span></div>'
+    +'<div class="irow"><span class="ilbl">Match jeunes</span><span class="ival">Sam. 12h30 - 13h10 — exhibition</span></div></div>'
+    +'<div class="iblock"><div class="ititle">Poule A</div>'
+    +'<div class="itext">Castres 2 · Les Gladiateurs · Quimper · Troll · Avignon · Bordeaux</div></div>'
+    +'<div class="iblock"><div class="ititle">Poule B</div>'
+    +'<div class="itext">Castres 1 · NomadIce · Les Fous du Palet · Paris · Les Vieilles Crosses · Les Burnes Out</div></div>'
+    +'<div class="iblock"><div class="ititle">Points</div>'
+    +'<div class="irow"><span class="ilbl">Victoire</span><span class="ival" style="color:var(--green)">3 pts</span></div>'
+    +'<div class="irow"><span class="ilbl">Nul</span><span class="ival" style="color:var(--gold)">1 pt</span></div>'
+    +'<div class="irow"><span class="ilbl">Défaite</span><span class="ival">0 pt</span></div>'
+    +'<div class="itext" style="margin-top:6px">Départage : diff. buts → buts marqués → alphabétique</div></div>'
+    +'<div class="iblock"><div class="ititle">Contact</div>'
+    +'<div class="irow"><span class="ilbl">Julien</span><span class="ival"><a href="tel:0652102575" style="color:var(--accent)">06 52 10 25 75</a></span></div></div>'
+    +"</div>";
+}
+window.openInfos=function(){document.getElementById("infosOverlay").classList.add("show");};
+window.closeInfos=function(){document.getElementById("infosOverlay").classList.remove("show");};
+window.clickLogo=function(){
+  if(admin){admin=false;document.getElementById("adminDot").classList.remove("show");rContent();}
+  else{document.getElementById("modal").style.display="flex";document.getElementById("merr").style.display="none";document.getElementById("pwinput").value="";setTimeout(function(){document.getElementById("pwinput").focus();},100);}
+};
+window.toggleContact=function(){var p=document.getElementById("cpopup");p.style.display=(p.style.display==="block")?"none":"block";};
+window.closeLogin=function(){document.getElementById("modal").style.display="none";};
+window.doLogin=function(){
+  if(document.getElementById("pwinput").value===PW){
+    admin=true;document.getElementById("modal").style.display="none";
+    document.getElementById("adminDot").classList.add("show");rContent();
+  }else{document.getElementById("merr").style.display="block";}
+};
+window.openEquipe=function(){
+  document.querySelectorAll(".ts-opt").forEach(function(e){e.classList.toggle("sel",e.dataset.team===myTeam);});
+  document.getElementById("teamOverlay").classList.add("show");
+};
+window.selectTeam=function(name,el){
+  myTeam=name;localStorage.setItem("tdpg_team",name);
+  document.querySelectorAll(".ts-opt").forEach(function(e){e.classList.remove("sel");});
+  if(el)el.classList.add("sel");
+  var btn=document.getElementById("equipeBtn"),lbl=document.getElementById("equipeLabel");
+  if(btn)btn.classList.add("equipe-on");
+  if(lbl)lbl.textContent=name.length>11?name.substring(0,10)+"…":name;
+  document.getElementById("teamOverlay").classList.remove("show");
+  filterOn=false;rContent();
+};
+window.closeTeamOverlay=function(){document.getElementById("teamOverlay").classList.remove("show");};
+window.resetTeam=function(){
+  myTeam=null;localStorage.removeItem("tdpg_team");
+  var btn=document.getElementById("equipeBtn"),lbl=document.getElementById("equipeLabel");
+  if(btn)btn.classList.remove("equipe-on");
+  if(lbl)lbl.textContent="Équipe";
+  filterOn=false;document.getElementById("teamOverlay").classList.remove("show");rContent();
+};
+window.toggleFilter=function(){if(!myTeam)return;filterOn=!filterOn;rContent();};
+window.updateScore=function(id,field,val){
+  var n=val===""?null:parseInt(val);
+  if(!SC[id])SC[id]={s1:null,s2:null};
+  SC[id][field]=isNaN(n)?null:n;
+  if(SC[id].s1!==null&&SC[id].s2!==null)save(id);
+  calcAll();rTabs();rContent();
+};
+window.clearScore=function(id){
+  SC[id]={s1:null,s2:null};
+  set(ref(db,"scores/"+id),{s1:null,s2:null});
+  calcAll();rTabs();rContent();
+};
+
+document.addEventListener("click",function(e){var b=e.target.closest("[data-tab]");if(b)setTab(b.dataset.tab);});
+var tx=0,ty=0;
+document.addEventListener("touchstart",function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
+document.addEventListener("touchend",function(e){
+  var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
+  if(Math.abs(dx)>80&&Math.abs(dx)>Math.abs(dy)*2){
+    var i=TABS.indexOf(tab);
+    if(dx<0&&i<TABS.length-1)setTab(TABS[i+1]);
+    else if(dx>0&&i>0)setTab(TABS[i-1]);
+  }
+},{passive:true});
+if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.navigator.standalone)document.getElementById("ioshint").style.display="block";
+calcAll();rTabs();rContent();
+
+</script>
+<div class="infos-overlay" id="infosOverlay" onclick="if(event.target===this)closeInfos()">
+<div class="infos-panel">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--surf)">
+  <div style="font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:900;color:var(--accent);text-transform:uppercase;letter-spacing:1px">Infos &amp; Règles</div>
+  <button onclick="closeInfos()" style="background:none;border:1px solid var(--surf);color:var(--muted);padding:4px 10px;border-radius:6px;cursor:pointer;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700">&#10005; Fermer</button>
+</div>
+<div class="content">
+  <div class="iblock" style="border:1px solid rgba(255,68,68,.3);background:rgba(255,68,68,.06)">
+    <div class="ititle" style="color:#ff4444">&#128308; Ponctualité — IMPORTANT</div>
+    <div class="itext">Chaque équipe doit être présente sur le banc <strong style="color:#ff4444">5 minutes avant</strong> le début de son match.</div>
+    <div class="itext" style="margin-top:6px">Tout retard supérieur à 5 minutes entraîne le <strong style="color:#ff4444">forfait du match</strong> — match annulé et perdu.</div>
+    <div class="itext" style="margin-top:6px">Le chrono est lancé à l'heure prévue sans attendre.</div>
+  </div>
+  <div class="iblock">
+    <div class="ititle">&#9968;&#65039; Tournoi de La Goutte</div>
+    <div class="irow"><span class="ilbl">Dates</span><span class="ival">2-3 Mai 2026</span></div>
+    <div class="irow"><span class="ilbl">Lieu</span><span class="ival">Patinoire de Castres</span></div>
+    <div class="irow"><span class="ilbl">Équipes</span><span class="ival">12 — 2 poules de 6</span></div>
+  </div>
+  <div class="iblock">
+    <div class="ititle">&#9203; Format des matchs</div>
+    <div class="irow"><span class="ilbl">Qualifications</span><span class="ival">5 min échauffement + 15 min match</span></div>
+    <div class="irow"><span class="ilbl">Play-offs</span><span class="ival">5 min échauffement + 15 min match</span></div>
+    <div class="irow"><span class="ilbl">Match jeunes</span><span class="ival">Exhibition 12h30 - 13h10 hors classement</span></div>
+    <div class="irow"><span class="ilbl">Surfaçage</span><span class="ival">10 min / 3 matchs</span></div>
+    <div class="irow"><span class="ilbl">Pénalités qualif.</span><span class="ival">Pas de pénalités — penaltys uniquement</span></div>
+    <div class="irow"><span class="ilbl">Pénalités play-offs</span><span class="ival">Pas de pénalités — penaltys uniquement</span></div>
+  </div>
+  <div class="iblock">
+    <div class="ititle">&#127942; Points</div>
+    <div class="irow"><span class="ilbl">Victoire</span><span class="ival iwin">3 pts</span></div>
+    <div class="irow"><span class="ilbl">Nul</span><span class="ival idraw">1 pt</span></div>
+    <div class="irow"><span class="ilbl">Défaite</span><span class="ival">0 pt</span></div>
+    <div class="irow"><span class="ilbl">Forfait</span><span class="ival" style="color:#ff4444">&#8722;1 pt</span></div>
+    <div class="irow"><span class="ilbl">Arbitre absent</span><span class="ival" style="color:#ff4444">&#8722;1 pt</span></div>
+    <div class="itext" style="margin-top:6px">Départage : diff. buts &#8594; buts marqués &#8594; alphabétique</div>
+  </div>
+  <div class="iblock">
+    <div class="ititle">&#129214; Arbitrage</div>
+    <div class="itext">Les 2 équipes sortantes fournissent chacune <strong>1 arbitre</strong> pour le match suivant.</div>
+    <div class="itext" style="margin-top:6px">Respectez les décisions des arbitres — tout joueur insultant un arbitre sera exclu définitivement du tournoi.</div>
+  </div>
+  <div class="iblock">
+    <div class="ititle">&#128203; Règles du jeu</div>
+    <div class="irow"><span class="ilbl">Slapshot</span><span class="ival">Accord des 2 équipes</span></div>
+    <div class="irow"><span class="ilbl">Body-check</span><span class="ival" style="color:#ff4444">Interdit</span></div>
+    <div class="irow"><span class="ilbl">Joueurs min</span><span class="ival">10 + 1 gardien</span></div>
+    <div class="irow"><span class="ilbl">Substitution de joueurs</span><span class="ival" style="color:#ff4444">Interdit</span></div>
+  </div>
+   <div class="iblock">
+    <div class="ititle">&#8505;&#65039; Autres règles</div>
+    <div class="itext">&#8226; Alcool et substances illicites <strong>strictement interdits</strong> dans l'enceinte</div>
+    <div class="itext">&#8226; Tous les joueurs doivent être <strong>licenciés loisirs</strong> (D3/D4 sur autorisation)</div>
+    <div class="itext">&#8226; Le comité organisateur tranche tout litige et peut modifier le règlement</div>
+    <div class="itext">&#8226; Tout comportement antisportif peut entraîner l'exclusion définitive sans remboursement</div>
+  </div>
+</div>
+</div>
+</div>
+</body>
+</html>
